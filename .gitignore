@@ -1,0 +1,14 @@
+# Your data lives in ~/.command-center, outside this folder. These lines are a second safety net.
+.command-center/
+data/
+state.json
+config.json
+snapshot*.html
+*.bak
+*.lock
+.env
+__pycache__/
+*.pyc
+.DS_Store
+.claude/settings.local.json
+.claude/worktrees/

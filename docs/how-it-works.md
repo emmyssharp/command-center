@@ -15,6 +15,7 @@ Your apps ──(read only)──> Agent, on a schedule ──> cc.py ──> ~/
 | Notion option | `references/notion.md` in the same folder | How to keep everything in Notion instead |
 | Rules and storage | `command_center/store.py` | Checks and saves every change |
 | Website | `command_center/server.py`, `web/` | The page you look at |
+| Product tour | `web/tour.js` | Walks through a made-up day. It never reads or saves your tasks |
 | Command line | `cc.py` | How the agent and you talk to the store |
 | Demo | `command_center/demo.py` | Fictional data for trying it and for tests |
 
@@ -53,7 +54,7 @@ The exception is a change you asked for in a note, which the agent marks as requ
 
 ## Changing it
 
-- Times, limits, goals and sources: the Setup tab, or ask Claude.
+- Times, limits, goals and sources: the Setup page, or ask Claude.
 - What counts as a task, or how the plan reads: `triage.md`.
 - A rule that must always hold: `store.py`, plus a test.
 - The look: the colors at the top of `web/style.css`.

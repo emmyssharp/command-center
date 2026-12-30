@@ -17,8 +17,9 @@ def show(value):
 
 def run_server(store, args):
     server = serve(store, args.host, args.port)
-    print("Command Center is at http://%s:%d  (Ctrl+C to stop)" % (
-        "localhost" if args.host in ("127.0.0.1", "::1") else args.host, server.server_address[1]), flush=True)
+    print("Command Center is at http://%s:%d%s  (Ctrl+C to stop)" % (
+        "localhost" if args.host in ("127.0.0.1", "::1") else args.host, server.server_address[1],
+        "/?tour" if args.command == "demo" else ""), flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

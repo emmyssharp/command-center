@@ -33,7 +33,7 @@ Save the choice:
 ```
 echo '{"ops":[{"op":"config","set":{"output":"website"}}]}' | python3 REPO/cc.py apply --setup
 ```
-- Website: start `python3 REPO/cc.py serve` in the background and give them http://localhost:4680. They can answer steps 2 and 3 on the **Setup** tab, or here in chat. Both save to the same place.
+- Website: start `python3 REPO/cc.py serve` in the background and give them http://localhost:4680. The first visit opens a short tour on sample data, so suggest they take it before the questions. They can answer steps 2 and 3 on the **Setup** page, or here in chat. Both save to the same place.
 - Notion: follow `references/notion.md` in step 4.
 
 ### Step 2: where it looks
@@ -76,7 +76,7 @@ Each list replaces the one before it, so send the whole list.
 
 ### Step 5: first run and check
 Run the triage now by following `references/triage.md` (it looks back 14 days the first time). Then run `python3 REPO/cc.py check`, fix what you can, and explain anything left in plain words. Finish with how to use it:
-- Look at Today and Dropped conversations each morning.
+- Check the red counts and Today each morning.
 - Mark things done or dropped. Dropping teaches it what you don't need.
 - Leave a note on any task to change it. The agent acts on it at the next run.
 

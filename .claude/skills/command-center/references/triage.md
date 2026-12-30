@@ -83,7 +83,7 @@ For each 1:1 (if `agenda_one_on_ones`) and each meeting in `agenda_meetings` up 
 
 **Day** (`day` op): today's meetings, and the picked tasks placed in real gaps. Give quick tasks one shared block with no `task` id. Don't place work in hours that have passed.
 
-**Plan** (`plan` op): short sections, only if they have something to say: Reply now, At risk, Unblocked, Closed for you, Not today, Suspicious, Couldn't read, Changes made. Don't repeat the Today list.
+**Plan** (`plan` op): short sections, only if they have something to say: Reply now, At risk, Unblocked, Closed for you, Not today, Suspicious, Couldn't read, Changes made. It shows on the Today's plan page under the schedule. Don't repeat the Today list.
 
 **Weekly record** (`week` op, keyed by that week's Monday). Every task done that week appears once, as an outcome ("Launched the pricing test"), not a task title.
 - Afternoon runs: update this week's `big`, `mid` and `small`.

@@ -2,7 +2,7 @@
 
 A private page that tells you what needs you today, kept up to date by an AI agent that reads your chat, email, meetings and calendar.
 
-![The Today page: a schedule for the day, today's tasks and dropped conversations](docs/today.png)
+![The Command Center page: dropped conversations, today's tasks, a calendar and agent tasks](docs/today.png)
 
 Twice each weekday it:
 
@@ -26,7 +26,7 @@ cd command-center
 python3 cc.py demo
 ```
 
-Open http://localhost:4681.
+Open http://localhost:4681/?tour for a two-minute tour. "Take the tour" at the top of the page brings it back any time.
 
 ## Set up your own
 
@@ -34,7 +34,7 @@ You need [Claude Code](https://claude.com/claude-code) (the desktop app or the t
 
 1. Open this folder in Claude Code.
 2. Say **"set up my command center"**.
-3. Answer its questions in the chat, or on the page's **Setup** tab. Skip anything and come back to it later.
+3. Answer its questions in the chat, or on the page's **Setup** page. Skip anything and come back to it later.
 
 Claude tests each connection, asks before it schedules anything, and does the first run with you. The schedule works while Claude is open on your computer. You can also say "run my triage" any time.
 

@@ -220,7 +220,17 @@ class Website(Base):
         self.add("</script><script>alert(1)</script>")
         page = snapshot(self.store)
         self.assertNotIn("<script>alert(1)", page)
-        self.assertNotIn('src="app.js"', page)
+        self.assertNotIn('src="', page)
+
+    def test_tour_uses_sample_data_only(self):
+        self.start()
+        self.add("My real task")
+        before = self.store.load()
+        sample = json.loads(self.call("/api/demo")[1])
+        self.assertEqual(self.store.load(), before)
+        self.assertNotIn("My real task", json.dumps(sample))
+        theo = [t for t in sample["state"]["tasks"] if t["id"] == "t4"][0]  # tour.js follows this one
+        self.assertTrue(theo["type"] == "reply" and theo["fell_through"] and theo["draft"])
 
 
 if __name__ == "__main__":

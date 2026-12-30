@@ -3,21 +3,32 @@ import base64
 import hmac
 import json
 import os
+import tempfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from .store import OpError, apply_ops, setup_todo
+from .demo import fill
+from .store import OpError, Store, apply_ops, setup_todo
 
 WEB = Path(__file__).resolve().parent.parent / "web"
 FILES = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"),
-         "/style.css": ("style.css", "text/css")}
+         "/tour.js": ("tour.js", "text/javascript"), "/style.css": ("style.css", "text/css")}
 LOCAL = ("127.0.0.1", "localhost", "::1")
 
 
 def payload(store):
     config, state = store.load()
     return {"config": config, "state": state, "setup_todo": setup_todo(config, state)}
+
+
+def sample():
+    """A made-up day for the product tour. Built in a throwaway folder, never the person's own."""
+    with tempfile.TemporaryDirectory() as folder:
+        demo = Store(folder)
+        demo.init()
+        fill(demo)
+        return payload(demo)
 
 
 def snapshot(store):
@@ -27,7 +38,8 @@ def snapshot(store):
     css = (WEB / "style.css").read_text(encoding="utf-8")
     js = (WEB / "app.js").read_text(encoding="utf-8")
     page = page.replace('<link rel="stylesheet" href="style.css">', "<style>\n%s</style>" % css)
-    return page.replace('<script src="app.js" defer></script>', "").replace(
+    return page.replace('<script src="app.js" defer></script>', "") \
+        .replace('<script src="tour.js" defer></script>', "").replace(
         "</body>", '<script type="application/json" id="snapshot">%s</script>\n<script>\n%s</script>\n</body>' % (data, js))
 
 
@@ -78,6 +90,8 @@ def make_handler(store, password):
                     self.send(200, (WEB / name).read_bytes(), kind)
                 elif path == "/api/state":
                     self.send(200, payload(store))
+                elif path == "/api/demo":
+                    self.send(200, sample())
                 else:
                     self.send(404, {"error": "Not found"})
             except OpError as error:

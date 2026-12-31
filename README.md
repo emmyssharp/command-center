@@ -38,6 +38,10 @@ You need [Claude Code](https://claude.com/claude-code) (the desktop app or the t
 
 Claude tests each connection, asks before it schedules anything, and does the first run with you. The schedule works while Claude is open on your computer. You can also say "run my triage" any time.
 
+## Update it
+
+Say **"update my command center"**, or run `git pull`. If the page is open, stop it with Ctrl+C, start it again and refresh your browser. Updates don't touch your tasks or answers.
+
 ## Where it lives
 
 | Option | Good for |

@@ -86,5 +86,5 @@ Run the triage now by following `references/triage.md` (it looks back 14 days th
 - **"Open my command center"**: start `cc.py serve` if it isn't running, and give them the link.
 - **"My weekly update"**: write it from the latest finished week on the Completed page, ready to paste.
 - **Change a setting**: use the `config` op with `--setup`, only for what they asked.
-- **"Update my command center"**: `git pull` in the repo after they agree, then `cc.py check`. Their data is separate, so updates don't touch it.
+- **"Update my command center"**: `git pull` in the repo after they agree. If the page is running, stop it, start it again and have them refresh, or new features won't work. Then run `cc.py check`. Their data is separate, so updates don't touch it.
 - **Remove it**: delete the scheduled task. Ask before deleting `~/.command-center`, because that can't be undone.
